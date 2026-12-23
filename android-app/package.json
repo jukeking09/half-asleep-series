@@ -1,0 +1,18 @@
+{
+  "name": "half-asleep-android",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Wraps ../public as an Android app",
+  "scripts": {
+    "setup": "node setup.mjs",
+    "open": "npx cap open android"
+  },
+  "dependencies": {
+    "@capacitor-community/admob": "9.1.2",
+    "@capacitor/android": "^9.2.0",
+    "@capacitor/core": "^9.2.0"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^9.2.0"
+  }
+}

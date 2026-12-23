@@ -1,0 +1,32 @@
+# Render reads this file when you choose New > Blueprint and pick the repo.
+services:
+  - type: web
+    # Friends-only test: the name becomes the web address, so keep it hard to guess.
+    name: half-asleep-7srsez
+    runtime: static
+    buildCommand: echo "nothing to build"
+    staticPublishPath: ./public
+    headers:
+      - path: /*
+        name: X-Content-Type-Options
+        value: nosniff
+      # Keeps the test site out of search results. Delete these 3 lines for the public launch.
+      - path: /*
+        name: X-Robots-Tag
+        value: noindex, nofollow
+      - path: /sw.js
+        name: Cache-Control
+        value: no-cache
+    routes:
+      - type: rewrite
+        source: /half-asleep
+        destination: /half-asleep.html
+      - type: rewrite
+        source: /thirsty
+        destination: /thirsty.html
+      - type: rewrite
+        source: /last-match
+        destination: /last-match.html
+      - type: rewrite
+        source: /privacy
+        destination: /privacy.html

@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en" data-game="plant"><head><meta charset="utf-8">
+<title>Thirsty</title>
+<meta name="description" content="A wordless puzzle game in 40 levels. Water the plant.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#221a3d">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<style>
+:root{color-scheme:dark;--ink:#cfc4f2;--sat:env(safe-area-inset-top,0px);--sab:env(safe-area-inset-bottom,0px)}
+html,body{height:100%;margin:0;overflow:hidden;overscroll-behavior:none;background:#221a3d}
+canvas{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+button{position:fixed;top:calc(8px + var(--sat));width:44px;height:44px;padding:11px;border:0;border-radius:50%;background:none;color:var(--ink);opacity:.7;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+button:hover{opacity:1}button:focus-visible{outline:3px solid var(--ink);outline-offset:-3px;opacity:1}
+button svg{display:block;width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+#levels{left:8px}#again{right:8px}#sound{right:54px}#sound[aria-pressed=false] .on{display:none}#sound[aria-pressed=true] .off{display:none}
+#bulb{right:100px}#again.pulse{opacity:1;animation:pulse 1s infinite alternate}@keyframes pulse{to{transform:scale(1.35)}}
+#sheet{position:fixed;left:50%;bottom:calc(12px + var(--sab));transform:translateX(-50%);width:min(440px,calc(100% - 24px));box-sizing:border-box;padding:20px;border-radius:22px;background:#fff4e2;color:#221a3d;font:17px/1.45 ui-rounded,"SF Pro Rounded","Nunito",system-ui,sans-serif;box-shadow:0 8px 30px rgba(20,10,35,.35)}
+#sheet p{margin:0 0 16px}#sheet div{display:flex;flex-wrap:wrap;gap:10px}
+#sheet button{position:static;width:auto;height:auto;min-height:44px;padding:10px 18px;border-radius:14px;opacity:1;font-family:inherit;font-size:16px;font-weight:600;line-height:1.3;color:#221a3d;background:#eadfd0}#sheet #more{flex:1 1 auto;background:#221a3d;color:#fff4e2}#sheet #more:disabled{opacity:.6}
+#sheet #adChoices{display:block;margin-top:6px;padding:8px 0;min-height:36px;background:none;font-weight:400;font-size:14px;text-decoration:underline}#sheet button:focus-visible{outline:3px solid #ff7a66;outline-offset:2px}
+@media(prefers-reduced-motion:reduce){#again.pulse{animation:none}}
+[hidden]{display:none!important}
+</style></head><body>
+<canvas id="c" role="img" aria-label="Half asleep, a wordless puzzle game played by tapping and dragging"></canvas>
+<button id="levels" aria-label="All levels"><svg viewBox="0 0 24 24"><g fill="currentColor" stroke="none"><circle cx="5" cy="5" r="2.6"/><circle cx="12" cy="5" r="2.6"/><circle cx="19" cy="5" r="2.6"/><circle cx="5" cy="12" r="2.6"/><circle cx="12" cy="12" r="2.6"/><circle cx="19" cy="12" r="2.6"/><circle cx="5" cy="19" r="2.6"/><circle cx="12" cy="19" r="2.6"/><circle cx="19" cy="19" r="2.6"/></g></svg></button>
+<button id="sound" aria-label="Sound" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 19V5L7.500 9.500z"/><path class="on" d="M15.500 9a4.500 4.500 0 0 1 0 6M18.300 6.200a8.500 8.500 0 0 1 0 11.600"/><path class="off" d="M16 9.500l5 5M21 9.500l-5 5"/></svg></button>
+<button id="bulb" aria-label="Hint"><svg viewBox="0 0 24 24"><path d="M9 17.500h6M10 21h4M12 3a6.500 6.500 0 0 0-3.800 11.800c.6.5.8 1.200.8 2.700h6c0-1.500.2-2.200.8-2.700A6.500 6.500 0 0 0 12 3z"/></svg></button>
+<button id="again" aria-label="Restart level"><svg viewBox="0 0 24 24"><path d="M19.500 12a7.500 7.500 0 1 1-2.300-5.400"/><path d="M19.500 3v4.500H15"/></svg></button>
+<div id="share" hidden></div>
+
+<section id="sheet" role="dialog" aria-labelledby="hintText" hidden><p id="hintText" aria-live="polite"></p><div><button id="more"></button><button id="shut">Close</button></div><button id="adChoices" hidden>Ad privacy choices</button></section>
+
+<script src="engine.js"></script>
+<script src="eye.js"></script>
+<script src="plant.js"></script>
+<script src="candle.js"></script>
+<script src="hints.js"></script>
+<script src="ads-config.js"></script>
+<script src="ads.js"></script>
+<script>
+boot();
+if('serviceWorker'in navigator&&location.protocol=='https:'&&!self.Capacitor)navigator.serviceWorker.register('sw.js').catch(()=>{});
+</script>
+</body></html>

@@ -1,0 +1,6 @@
+{
+  "appId": "com.yourname.halfasleep",
+  "appName": "Half asleep",
+  "webDir": "../public",
+  "backgroundColor": "#221a3d"
+}
